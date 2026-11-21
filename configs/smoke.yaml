@@ -1,0 +1,14 @@
+# Tiny end-to-end run, used as the integration test. A few minutes on a CPU.
+name: smoke
+n_train: 4096
+n_test: 256
+n_samples: 128
+seeds: [0]
+tests:
+  white: {noise: [white], bank: test, seed: 101}
+  granulation: {noise: [granulation], bank: test, seed: 101}
+  real: {noise: [real], bank: test, seed: 101}
+trains:
+  white: {noise: [white], bank: train, seed: 11}
+networks:
+  hand: {summary: hand, epochs: 4, batch: 256}

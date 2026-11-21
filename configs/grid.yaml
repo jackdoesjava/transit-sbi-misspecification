@@ -1,0 +1,34 @@
+# The main grid. Every test set uses held-out stars (gaps, noise level, real noise).
+# All quiet-star test sets share one design seed, so cells differ only in the noise.
+name: grid
+n_train: 160000
+n_test: 2048
+n_samples: 256
+seeds: [0]
+tests:
+  white: {noise: [white], bank: test, seed: 101}
+  granulation: {noise: [granulation], bank: test, seed: 101}
+  systematics: {noise: [systematics], bank: test, seed: 101}
+  flares: {noise: [flares], bank: test, seed: 101}
+  real_quiet: {noise: [real], bank: test, seed: 101}
+  real_active: {noise: [real], bank: test_active, seed: 102}
+trains:
+  white: {noise: [white], bank: train, seed: 11}
+  granulation: {noise: [granulation], bank: train, seed: 12}
+  systematics: {noise: [systematics], bank: train, seed: 13}
+  flares: {noise: [flares], bank: train, seed: 14}
+  real_quiet: {noise: [real], bank: train, seed: 15}
+  real_all: {noise: [real], bank: train_all, seed: 16}
+  # domain randomisation, and the same with one noise model left out
+  mix: {from: [white, granulation, systematics, flares]}
+  mix_no_granulation: {from: [white, systematics, flares]}
+  mix_no_systematics: {from: [white, granulation, flares]}
+  mix_no_flares: {from: [white, granulation, systematics]}
+networks:
+  cnn: {summary: cnn}
+  hand: {summary: hand, skip: [mix_no_granulation, mix_no_systematics, mix_no_flares]}
+  # also sees the off-transit noise statistics of its own star
+  cnn_ctx:
+    summary: cnn
+    noise_context: true
+    skip: [white, granulation, systematics, flares, real_quiet]
